@@ -2877,11 +2877,7 @@ function rdaMulti({student:st,stream:sm}){
         f("div",{className:"rounded-lg border p-2",children:[sec("GRADING SCALE","#c2410c"),o("div",{children:"A+ : 90 – 100"}),o("div",{children:"A : 80 – 89"}),o("div",{children:"B+ : 70 – 79"}),o("div",{children:"B : 60 – 69"}),o("div",{children:"C : 50 – 59"}),o("div",{children:"D : Below 50"})]})
       ]})
     ]}),
-    f("div",{className:"mx-3 mt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs",children:[
-      f("div",{className:"rounded-lg border p-2",children:[f("div",{className:"flex items-start gap-2",children:[imgEl(RDA_ASSETS.quill,"h-16 w-auto object-contain"),o("div",{className:"flex-1",children:sec("CLASS TEACHER'S REMARKS","#1e3a8a")})]})].concat(blank(2))}),
-      f("div",{className:"rounded-lg border p-2",children:[sec("RESULT","#b91c1c"),f("div",{className:"flex items-center justify-between",children:[f("div",{children:[o("div",{className:"mt-2",children:"Promotion ☐"}),o("div",{className:"mt-1",children:"Not Promoted ☐"})]}),imgEl(RDA_ASSETS.trophy,"h-14 w-auto object-contain")]})]}),
-      f("div",{className:"rounded-lg border p-2",children:[sec("H.M. REMARKS","#1e3a8a")].concat(blank(2),[f("div",{className:"mt-6 flex justify-between text-[10px]",children:[o("span",{children:"Signature (H.M.)"}),o("span",{className:"border px-2 py-1",children:"School Stamp"})]},"sg")])})
-    ]}),
+    f("div",{className:"mx-3 mt-2 grid grid-cols-1 gap-3 text-xs",children:[f("div",{className:"rounded-lg border p-2",children:[sec("RESULT","#b91c1c"),f("div",{className:"flex items-center justify-between",children:[f("div",{children:[o("div",{className:"mt-2",children:"Promotion ☐"}),o("div",{className:"mt-1",children:"Not Promoted ☐"})]}),imgEl(RDA_ASSETS.trophy,"h-14 w-auto object-contain")]})]})]}),f("div",{className:"mx-3 mt-8 grid grid-cols-2 gap-6 text-center text-xs",children:[f("div",{children:[o("div",{className:"border-t border-slate-600 pt-1 font-semibold",children:"Sign. of Class Teacher"})]}),f("div",{children:[o("div",{className:"border-t border-slate-600 pt-1 font-semibold",children:"Sign. of Head (Academic)"})]})]}),
     f("div",{className:"mt-3 grid grid-cols-2 sm:grid-cols-4 bg-[#1e3a8a] py-1 text-center text-xs font-bold text-yellow-300",children:["DISCIPLINE","DEDICATION","DETERMINATION","SUCCESS"].map(x=>o("div",{children:x},x))}),
     o("p",{className:"mt-1 pb-0 text-center text-sm italic text-[#9d174d]",children:"Thank you for your support and cooperation."})
   ]});
