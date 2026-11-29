@@ -2760,6 +2760,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 #rdaCombinedCard, #rdaProgressCard { opacity: 1 !important; filter: none !important; color: #000 !important; }
 #rdaCombinedCard .text-white, #rdaProgressCard .text-white { color: #fff !important; }
 #rdaCombinedCard table, #rdaProgressCard table { font-size: 9px !important; }
+#rdaCombinedCard { background: #ffffff !important; }
+#rdaCombinedCard, #rdaCombinedCard * { color: #111827; }
+#rdaCombinedCard .text-white { color: #ffffff !important; }
 #rdaProgressCard { border: 3px solid #1e3a8a !important; outline: 2px solid #dc2626 !important; outline-offset: -8px !important; }
 #rdaCombinedCard { border: 3px solid #1e3a8a !important; outline: 2px solid #dc2626 !important; outline-offset: -8px !important; }
 @media print {
@@ -2859,7 +2862,7 @@ function rdaMulti({student:st,stream:sm}){
   const acRows=subjects.map((sub,i)=>{const sumO=data.reduce((a,d)=>a+(d.rows[i].obtained||0),0);const sumM=data.reduce((a,d)=>a+d.rows[i].max,0);const avg=sumM?sumO/sumM*100:0;return f("tr",{children:[o("td",{className:cell+" font-semibold",children:[subIcon(sub),sub]},"n")].concat(data.map(d=>{const r=d.rows[i];return o("td",{className:cell+" text-center",children:r.obtained==null?"—":r.obtained},d.id+i)}),[o("td",{className:cell+" text-center",children:sumM?avg.toFixed(1)+"%":"—"},"a"),o("td",{className:cell+" text-center font-bold",children:sumM?pgGrade(avg):"—"},"g")])},sub)});
   const acTotal=f("tr",{className:"font-bold",children:[o("td",{className:cell,children:"GRAND TOTAL"},"t")].concat(data.map(d=>o("td",{className:cell+" text-center",children:d.tObt+" / "+d.tMax},d.id+"t")),[o("td",{className:cell+" text-center",children:gMax?gPct.toFixed(1)+"%":"—"},"ga"),o("td",{className:cell+" text-center",children:gMax?pgGrade(gPct):"—"},"gg")])},"tot");
   const coItems=["Drawing","Music","Dance / Drama","Sports & Games","Reading Skills","Writing Skills","Value Education","Art & Craft"];
-  const marksCard=f("div",{id:"rdaCombinedCard",className:"print-doc mx-auto max-w-4xl overflow-hidden rounded-xl border-2 border-[#1e3a8a] bg-[#f7faff] text-[#0f2a52]",children:[
+  const marksCard=f("div",{id:"rdaCombinedCard",className:"print-doc mx-auto max-w-4xl overflow-hidden rounded-xl border-2 border-[#1e3a8a] bg-white text-slate-900",children:[
     f("div",{className:"flex flex-wrap justify-between gap-1 px-3 pt-2 text-[10px] font-semibold text-slate-700",children:[o("span",{children:"Reg No.: "+(sc.regNo||"—")}),o("span",{children:"Recog. No.: "+(sc.affiliationNo||"—")}),o("span",{children:"School Code: "+(sc.schoolCode||"—")}),o("span",{children:"UDISE Code: "+(sc.diseCode||"—")})]}),f("div",{className:"flex items-center gap-4 p-2",children:[logoEl,f("div",{className:"flex-1 text-center",children:[
       o("div",{className:"text-3xl font-extrabold uppercase text-[#1e3a8a]",children:Z.name}),
       sc.subtitle?o("div",{className:"text-sm font-bold text-green-700",children:sc.subtitle}):null,
