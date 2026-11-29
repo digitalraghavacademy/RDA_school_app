@@ -2731,7 +2731,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 @media print {
   body * { visibility: hidden; }
   #rdaCombinedCard, #rdaCombinedCard * { visibility: visible; }
-  #rdaCombinedCard { position: absolute; left: 0; top: 0; width: 190mm !important; max-width: 190mm !important; margin: 0 !important; padding: 4mm !important; box-shadow: none !important; border-radius: 0 !important; zoom: 0.72; page-break-inside: avoid; break-inside: avoid; }
+  #rdaCombinedCard { position: absolute; left: 0; top: 0; width: 190mm !important; max-width: 190mm !important; margin: 0 !important; padding: 4mm !important; box-shadow: none !important; border-radius: 0 !important; font-size: 10px; page-break-inside: avoid; break-inside: avoid; }
   #rdaCombinedCard .overflow-x-auto { overflow: visible !important; }
   #rdaCombinedCard table { min-width: 0 !important; font-size: 11px; }
   #rdaCombinedCard img { max-height: 60px; }
@@ -2743,7 +2743,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 @media print{
   body[data-print="marks"] #rdaProgressCard{display:none !important}
   body[data-print="progress"] #rdaCombinedCard{display:none !important}
-  body[data-print="progress"] #rdaProgressCard{display:block !important;position:absolute;left:0;top:0;width:190mm;max-width:190mm;zoom:0.7;padding:4mm;box-shadow:none;page-break-inside:avoid;break-inside:avoid}
+  body[data-print="progress"] #rdaProgressCard{display:block !important;position:absolute;left:0;top:0;width:190mm;max-width:190mm;font-size: 10px;padding:4mm;box-shadow:none;page-break-inside:avoid;break-inside:avoid}
   body[data-print="progress"] #rdaProgressCard, body[data-print="progress"] #rdaProgressCard *{visibility:visible !important}
   body[data-print="progress"] #rdaProgressCard .overflow-x-auto{overflow:visible !important}
   body[data-print="progress"] #rdaProgressCard table{min-width:0 !important}
@@ -2754,6 +2754,14 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
   color-adjust: exact !important;
+}
+</style>
+<style id="rda-clear-print">
+#rdaCombinedCard, #rdaProgressCard { opacity: 1 !important; filter: none !important; color: #000 !important; }
+#rdaCombinedCard .text-white, #rdaProgressCard .text-white { color: #fff !important; }
+#rdaCombinedCard table, #rdaProgressCard table { font-size: 9px !important; }
+@media print {
+  #rdaCombinedCard, #rdaProgressCard { width: 190mm !important; max-width: 190mm !important; }
 }
 </style>
 </head>
@@ -2834,7 +2842,7 @@ function rdaMulti({student:st,stream:sm}){
   const photoEl=st.photo?o("img",{src:st.photo,alt:"student",className:"h-24 w-20 border object-cover"}):o("div",{className:"flex h-24 w-20 items-center justify-center border text-[10px] text-slate-400",children:"Photo"});
   const imgEl=(src,cls)=>o("img",{src:src,alt:"",className:cls});
   const subIcon=(n)=>{const k=String(n).toLowerCase();const key=k.includes("english")?"subj_english":k.includes("hindi")?"subj_hindi":k.includes("math")?"subj_maths":(k.includes("evs")||k.includes("science"))?"subj_evs":k.includes("computer")?"subj_computer":(k.includes("art")||k.includes("general"))?"subj_gk":null;return key?imgEl(RDA_ASSETS[key],"inline-block h-5 w-5 mr-1 object-contain"):null};
-  const childEl=imgEl(RDA_ASSETS.children,"h-28 w-auto object-contain");
+  const childEl=imgEl(RDA_ASSETS.children,"h-20 w-auto object-contain");
   const sec=(t,c)=>o("div",{className:"mb-2 rounded-full px-3 py-0.5 text-center text-xs font-bold text-white",style:{background:c},children:t});
   const info=(l,v)=>f("div",{children:[o("span",{className:"block text-[10px] uppercase tracking-wide text-slate-500",children:l}),o("div",{className:"font-semibold",children:v||"—"})]});
   const blank=(n)=>[0,1,2].slice(0,n).map(i=>o("div",{className:"mt-3 border-b border-slate-400"},"bl"+i));
@@ -2845,7 +2853,7 @@ function rdaMulti({student:st,stream:sm}){
   const acTotal=f("tr",{className:"font-bold",children:[o("td",{className:cell,children:"GRAND TOTAL"},"t")].concat(data.map(d=>o("td",{className:cell+" text-center",children:d.tObt+" / "+d.tMax},d.id+"t")),[o("td",{className:cell+" text-center",children:gMax?gPct.toFixed(1)+"%":"—"},"ga"),o("td",{className:cell+" text-center",children:gMax?pgGrade(gPct):"—"},"gg")])},"tot");
   const coItems=["Drawing","Music","Dance / Drama","Sports & Games","Reading Skills","Writing Skills","Value Education","Art & Craft"];
   const marksCard=f("div",{id:"rdaCombinedCard",className:"print-doc mx-auto max-w-4xl overflow-hidden rounded-xl border-2 border-[#1e3a8a] bg-white text-slate-900",children:[
-    f("div",{className:"flex items-center gap-4 p-3",children:[logoEl,f("div",{className:"flex-1 text-center",children:[
+    f("div",{className:"flex flex-wrap justify-between gap-1 px-3 pt-2 text-[10px] font-semibold text-slate-700",children:[o("span",{children:"Reg No.: "+(sc.regNo||"—")}),o("span",{children:"Recog. No.: "+(sc.affiliationNo||"—")}),o("span",{children:"School Code: "+(sc.schoolCode||"—")}),o("span",{children:"UDISE Code: "+(sc.diseCode||"—")})]}),f("div",{className:"flex items-center gap-4 p-2",children:[logoEl,f("div",{className:"flex-1 text-center",children:[
       o("div",{className:"text-2xl font-extrabold uppercase text-[#1e3a8a]",children:Z.name}),
       sc.subtitle?o("div",{className:"text-sm font-bold text-green-700",children:sc.subtitle}):null,
       sc.level?o("div",{className:"text-xs italic text-[#6b2d8f]",children:sc.level}):null,
@@ -2853,7 +2861,7 @@ function rdaMulti({student:st,stream:sm}){
     ]}),childEl]}),
     o("div",{className:"mx-auto w-[92%] rounded bg-[#1e3a8a] py-1 text-center font-bold tracking-widest text-white",children:"STUDENT PROGRESS REPORT"}),
     o("div",{className:"mx-auto mt-2 w-fit rounded-full bg-[#b91c1c] px-4 py-0.5 text-sm font-bold text-white",children:"ACADEMIC SESSION: "+(Z.session||"")}),
-    f("div",{className:"mx-3 mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 rounded-lg border p-3 text-sm",children:[info("Student Name",st.name),info("Section",""),info("Father's Name",st.fatherName),info("Roll No.",st.rollNo),info("Mother's Name",st.motherName),info("Admission No.",st.scholarNo||st.admissionNo),info("Date of Birth",st.dob),info("Class",st.className+" ("+board+")")]}),
+    f("div",{className:"mx-3 mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-0.5 rounded-lg border p-2 text-xs",children:[info("Student Name",st.name),info("Section",st.section||""),info("Father's Name",st.fatherName),info("Roll No.",st.rollNo),info("Mother's Name",st.motherName),info("Admission No.",st.scholarNo||st.admissionNo),info("Date of Birth",st.dob),info("Class",st.className+" ("+board+")")]}),
     f("div",{className:"mx-3 mt-3",children:[o("div",{className:"mb-1 rounded bg-[#7e22ce] py-0.5 text-center text-sm font-bold text-white",children:"ACADEMIC PERFORMANCE"}),f("div",{className:"overflow-x-auto",children:f("table",{className:"min-w-[560px] w-full border-collapse text-sm",children:[f("thead",{children:[f("tr",{children:acHead},"h")]}),f("tbody",{children:acRows.concat([acTotal])})]})})]}),
     f("div",{className:"mx-3 mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs",children:[
       f("div",{className:"rounded-lg border p-2",children:[sec("CO-SCHOLASTIC AREAS","#15803d"),f("table",{className:"w-full border-collapse",children:[f("thead",{children:[f("tr",{children:["Area","Excellent","Very Good","Good","Needs Impr."].map((x,j)=>o("th",{className:"border p-1 text-center",children:x},j))},"h")]}),f("tbody",{children:coItems.map(x=>f("tr",{children:[o("td",{className:"border p-1",children:x},"n")].concat(["☐","☐","☐","☐"].map((b,j)=>o("td",{className:"border p-1 text-center",children:b},j)))},x))})]})]}),
@@ -2881,7 +2889,7 @@ function rdaMulti({student:st,stream:sm}){
   const coActs=["Music / Dance","Games / Sports","Art & Craft"];
   const coRows=coActs.map(x=>f("tr",{children:[o("td",{className:"border p-1 text-[11px] bg-[#fed7aa]",children:x},"c"),o("td",{className:"border p-1 w-16",children:""},"cg")]},x));
   const progressCard=f("div",{id:"rdaProgressCard",className:"print-doc mx-auto max-w-4xl rounded-2xl p-3",style:{background:"#4fc3e0"},children:[
-    f("div",{className:"mb-2 flex items-center justify-between rounded-xl bg-white px-4 py-2",children:[logoEl,imgEl(RDA_ASSETS.books,"h-14 w-auto object-contain"),f("div",{className:"text-center",children:[o("div",{className:"font-extrabold uppercase text-[#1e3a8a]",children:Z.name}),o("div",{className:"text-xs font-bold text-green-700",children:sc.subtitle||""}),o("div",{className:"text-xs italic text-[#6b2d8f]",children:sc.level||""})]}),photoEl]}),
+    f("div",{className:"flex flex-wrap justify-between gap-1 text-[10px] font-semibold text-slate-700",children:[o("span",{children:"Reg No.: "+(sc.regNo||"—")}),o("span",{children:"Recog. No.: "+(sc.affiliationNo||"—")}),o("span",{children:"School Code: "+(sc.schoolCode||"—")}),o("span",{children:"UDISE Code: "+(sc.diseCode||"—")})]}),f("div",{className:"mb-2 flex items-center justify-between rounded-xl bg-white px-4 py-2",children:[logoEl,imgEl(RDA_ASSETS.books,"h-14 w-auto object-contain"),f("div",{className:"text-center",children:[o("div",{className:"font-extrabold uppercase text-[#1e3a8a]",children:Z.name}),o("div",{className:"text-xs font-bold text-green-700",children:sc.subtitle||""}),o("div",{className:"text-xs italic text-[#6b2d8f]",children:sc.level||""})]}),photoEl]}),
     f("div",{className:"grid grid-cols-2 gap-3",children:[
       f("div",{className:"rounded-xl bg-white p-3",children:[sec("Scholastic Areas","#3b5bb0"),f("div",{className:"overflow-x-auto",children:f("table",{className:"min-w-full border-collapse text-[11px]",children:[f("thead",{children:[scHead]}),f("tbody",{children:scBody})]})}),f("div",{className:"mt-2 text-[11px] font-semibold",children:"Student: "+(st.name||"—")+" · Roll No.: "+(st.rollNo||"—")})]}),
       f("div",{className:"space-y-3",children:[
