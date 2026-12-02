@@ -2827,7 +2827,7 @@ function rdaMulti({student:st,stream:sm}){
   if(!st)return o(s,{title:"Select a class and roll number",sub:"Class और roll number चुनें, तब marksheet यहाँ दिखेगी।"});
   const sc=window.rdaBrand||{};
   const board=st.board||"RBSE";
-  const subjects=ya(st.className,board,sm||"");
+  const subjects=N.classSubjects(st.className,board,sm||"");
   const chosen=Bn.map(e=>e.id).filter(id=>sel.includes(id));
   const data=chosen.map(id=>{
     const marks=N.marksFor(st.id,id);
